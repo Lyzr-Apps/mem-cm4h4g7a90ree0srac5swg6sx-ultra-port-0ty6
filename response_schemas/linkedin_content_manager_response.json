@@ -1,0 +1,70 @@
+{
+  "agent_name": "LinkedIn Content Manager",
+  "agent_id": "699f3ddafed3e17529b6314d",
+  "description": "LinkedIn Content Automation Orchestrator that coordinates the news intelligence and content generation pipeline to produce two daily LinkedIn posts for Indian professionals.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "morning_post": {
+        "hook": "string",
+        "body": "string",
+        "full_post": "string",
+        "word_count": "number"
+      },
+      "evening_post": {
+        "hook": "string",
+        "body": "string",
+        "full_post": "string",
+        "word_count": "number"
+      },
+      "trending_news": [
+        {
+          "title": "string",
+          "source": "string",
+          "summary": "string",
+          "category": "string"
+        }
+      ],
+      "metadata": {
+        "niche": "string",
+        "tone": "string",
+        "morning_word_limit": "number",
+        "evening_word_limit": "number",
+        "generated_at": "string"
+      }
+    }
+  },
+  "example_response": {
+    "result": {
+      "morning_post": {
+        "hook": "sample string",
+        "body": "sample string",
+        "full_post": "sample string",
+        "word_count": 0
+      },
+      "evening_post": {
+        "hook": "sample string",
+        "body": "sample string",
+        "full_post": "sample string",
+        "word_count": 0
+      },
+      "trending_news": [
+        {
+          "title": "sample string",
+          "source": "sample string",
+          "summary": "sample string",
+          "category": "sample string"
+        }
+      ],
+      "metadata": {
+        "niche": "sample string",
+        "tone": "sample string",
+        "morning_word_limit": 0,
+        "evening_word_limit": 0,
+        "generated_at": "sample string"
+      }
+    }
+  }
+}

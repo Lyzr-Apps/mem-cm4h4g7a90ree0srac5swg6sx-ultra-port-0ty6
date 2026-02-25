@@ -1,0 +1,101 @@
+{
+  "app_name": "LinkedIn Content Automation App",
+  "description": "AI-powered LinkedIn Content Automation App that generates two daily LinkedIn posts based on trending Indian business, AI, fintech, startup, or regulatory news.",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Request",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "LinkedIn Content Manager",
+        "nodeCategory": "agent",
+        "agent_id": "699f3ddafed3e17529b6314d",
+        "model": "gpt-4.1",
+        "provider_id": "OpenAI"
+      },
+      {
+        "id": "news_agent",
+        "type": "Agent",
+        "label": "News Intelligence Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f3dc17bc083b7c8698363",
+        "model": "perplexity/sonar-pro",
+        "provider_id": "Perplexity"
+      },
+      {
+        "id": "content_agent",
+        "type": "Agent",
+        "label": "Content Generator Agent",
+        "nodeCategory": "agent",
+        "agent_id": "699f3dc2fed3e17529b6314b",
+        "model": "gpt-4.1",
+        "provider_id": "OpenAI"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Generated Posts",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "manager_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "news_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "content_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "699f3dc17bc083b7c8698363",
+      "name": "News Intelligence Agent",
+      "type": "sub-agent",
+      "role": "Indian Business News Research Specialist",
+      "model": "perplexity/sonar-pro",
+      "provider_id": "Perplexity",
+      "temperature": 0.3,
+      "top_p": 0.9
+    },
+    {
+      "agent_id": "699f3dc2fed3e17529b6314b",
+      "name": "Content Generator Agent",
+      "type": "sub-agent",
+      "role": "LinkedIn Content Strategist for Indian Professionals",
+      "model": "gpt-4.1",
+      "provider_id": "OpenAI",
+      "temperature": 0.7,
+      "top_p": 0.95
+    },
+    {
+      "agent_id": "699f3ddafed3e17529b6314d",
+      "name": "LinkedIn Content Manager",
+      "type": "manager",
+      "role": "LinkedIn Content Automation Orchestrator",
+      "model": "gpt-4.1",
+      "provider_id": "OpenAI",
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "managed_agents": [
+        "699f3dc17bc083b7c8698363",
+        "699f3dc2fed3e17529b6314b"
+      ]
+    }
+  ]
+}
